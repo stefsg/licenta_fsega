@@ -1,0 +1,57 @@
+@page
+@model ImobERP.Pages.Contracte.CreateModel
+@{
+    ViewData["Title"] = "Adauga contract";
+}
+
+<h1>Adauga contract</h1>
+
+<form method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Contract.NumarContract" class="form-label">Numar contract</label>
+        <input asp-for="Contract.NumarContract" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Client</label>
+        <select asp-for="Contract.ClientId" class="form-select">
+            @foreach (var client in Model.Clienti)
+            {
+                <option value="@client.Id">@client.Nume</option>
+            }
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Proprietate</label>
+        <select asp-for="Contract.ProprietateId" class="form-select">
+            @foreach (var proprietate in Model.Proprietati)
+            {
+                <option value="@proprietate.Id">@proprietate.Cod - @proprietate.Denumire</option>
+            }
+        </select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Contract.DataInceput" class="form-label">Data inceput</label>
+        <input asp-for="Contract.DataInceput" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Contract.DataSfarsit" class="form-label">Data sfarsit</label>
+        <input asp-for="Contract.DataSfarsit" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Contract.ChirieLunara" class="form-label">Chirie lunara</label>
+        <input asp-for="Contract.ChirieLunara" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Contract.Status" class="form-label">Status</label>
+        <select asp-for="Contract.Status" class="form-select">
+            <option value="Activ">Activ</option>
+            <option value="Incheiat">Incheiat</option>
+            <option value="Reziliat">Reziliat</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Salveaza</button>
+    <a class="btn btn-secondary" asp-page="Index"><i class="bi bi-arrow-left"></i> Inapoi</a>
+</form>

@@ -1,0 +1,47 @@
+@page
+@model ImobERP.Pages.Clienti.IndexModel
+@{
+    ViewData["Title"] = "Clienti";
+}
+
+<h1>Clienti</h1>
+
+<p>
+    <a class="btn btn-primary" asp-page="Create"><i class="bi bi-plus-lg"></i> Adauga client</a>
+    <a class="btn btn-success" asp-page="Index" asp-page-handler="Export"><i class="bi bi-file-earmark-excel"></i> Export Excel</a>
+</p>
+
+<form method="get" class="mb-3">
+    <div class="input-group w-50">
+        <input type="text" name="cauta" value="@Model.Cauta" class="form-control" placeholder="Cauta dupa nume" />
+        <button type="submit" class="btn btn-outline-secondary"><i class="bi bi-search"></i> Cauta</button>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nume</th>
+            <th>Email</th>
+            <th>Telefon</th>
+            <th>Cod fiscal / CNP</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var client in Model.Clienti)
+        {
+            <tr>
+                <td>@client.Nume</td>
+                <td>@client.Email</td>
+                <td>@client.Telefon</td>
+                <td>@client.CodFiscal</td>
+                <td class="actiuni">
+                    <a class="btn btn-secondary btn-sm" asp-page="Details" asp-route-id="@client.Id"><i class="bi bi-eye"></i> Detalii</a>
+                    <a class="btn btn-warning btn-sm" asp-page="Edit" asp-route-id="@client.Id"><i class="bi bi-pencil"></i> Editeaza</a>
+                    <a class="btn btn-danger btn-sm" asp-page="Delete" asp-route-id="@client.Id"><i class="bi bi-trash"></i> Sterge</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,21 @@
+@page
+@model ImobERP.Pages.ErrorModel
+@{
+    ViewData["Title"] = "Eroare";
+}
+
+<div class="page-header">
+    <h1>Eroare</h1>
+    <p>A apărut o problemă în aplicație.</p>
+</div>
+
+<div class="dash-panel">
+    <p>
+        Operația nu a putut fi finalizată. Te rugăm să revii la pagina principală
+        sau să încerci din nou.
+    </p>
+
+    <a asp-page="/Index" class="btn btn-primary">
+        Înapoi la panou principal
+    </a>
+</div>

@@ -1,0 +1,30 @@
+@page
+@model ImobERP.Pages.Clienti.DeleteModel
+@{
+    ViewData["Title"] = "Sterge client";
+}
+
+<h1>Sterge client</h1>
+
+<p>Esti sigur ca vrei sa stergi acest client?</p>
+
+<table class="table table-bordered w-50">
+    <tr>
+        <th>Nume</th>
+        <td>@Model.Client.Nume</td>
+    </tr>
+    <tr>
+        <th>Email</th>
+        <td>@Model.Client.Email</td>
+    </tr>
+    <tr>
+        <th>Telefon</th>
+        <td>@Model.Client.Telefon</td>
+    </tr>
+</table>
+
+<form method="post">
+    <input type="hidden" asp-for="Client.Id" />
+    <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Sterge</button>
+    <a class="btn btn-secondary" asp-page="Index"><i class="bi bi-arrow-left"></i> Inapoi</a>
+</form>

@@ -1,0 +1,84 @@
+@page
+@model ImobERP.Pages.Rapoarte.IndexModel
+@{
+    ViewData["Title"] = "Rapoarte";
+}
+
+<h1>Rapoarte</h1>
+
+<h3 class="mt-3">Sold pe fiecare client</h3>
+
+<form method="get" class="mb-3">
+    <div class="row g-2">
+        <div class="col-auto">
+            <input type="text" name="cauta" value="@Model.Cauta" class="form-control" placeholder="Cauta client" />
+        </div>
+        <div class="col-auto">
+            <select name="sort" class="form-select">
+                <option value="nume" selected="@(Model.Sort == "nume" || string.IsNullOrEmpty(Model.Sort))">Nume (A-Z)</option>
+                <option value="sold_desc" selected="@(Model.Sort == "sold_desc")">Sold (descrescator)</option>
+                <option value="sold_asc" selected="@(Model.Sort == "sold_asc")">Sold (crescator)</option>
+            </select>
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-outline-secondary"><i class="bi bi-funnel"></i> Aplica</button>
+        </div>
+        <div class="col-auto">
+            <a class="btn btn-success" asp-page="Index" asp-page-handler="Export" asp-route-cauta="@Model.Cauta" asp-route-sort="@Model.Sort"><i class="bi bi-file-earmark-excel"></i> Export Excel</a>
+        </div>
+    </div>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Client</th>
+            <th>Total facturat</th>
+            <th>Total incasat</th>
+            <th>Sold</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var rand in Model.SoldPeClient)
+        {
+            <tr>
+                <td>@rand.Nume</td>
+                <td>@rand.TotalFacturat.ToString("0.00")</td>
+                <td>@rand.TotalIncasat.ToString("0.00")</td>
+                <td>@rand.Sold.ToString("0.00")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h3 class="mt-4">Facturi restante</h3>
+
+<p>
+    <a class="btn btn-success" asp-page="Index" asp-page-handler="ExportRestante"><i class="bi bi-file-earmark-excel"></i> Export Excel</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Factura</th>
+            <th>Client</th>
+            <th>Scadenta</th>
+            <th>TVA</th>
+            <th>Total cu TVA</th>
+            <th>Sold</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var factura in Model.Restante)
+        {
+            <tr>
+                <td>@factura.NumarFactura</td>
+                <td>@factura.Contract.Client.Nume</td>
+                <td>@factura.DataScadenta.ToString("dd.MM.yyyy")</td>
+                <td>@factura.CotaTva.ToString("0")% &middot; @factura.ValoareTva.ToString("0.00")</td>
+                <td>@factura.TotalCuTva.ToString("0.00")</td>
+                <td>@factura.Sold.ToString("0.00")</td>
+            </tr>
+        }
+    </tbody>
+</table>

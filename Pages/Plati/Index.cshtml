@@ -1,0 +1,38 @@
+@page
+@model ImobERP.Pages.Plati.IndexModel
+@{
+    ViewData["Title"] = "Plati";
+}
+
+<h1>Plati</h1>
+
+<p>
+    <a class="btn btn-primary" asp-page="Create"><i class="bi bi-plus-lg"></i> Adauga plata</a>
+    <a class="btn btn-success" asp-page="Index" asp-page-handler="Export"><i class="bi bi-file-earmark-excel"></i> Export Excel</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Factura</th>
+            <th>Data</th>
+            <th>Suma</th>
+            <th>Metoda</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var plata in Model.Plati)
+        {
+            <tr>
+                <td>@plata.Factura.NumarFactura</td>
+                <td>@plata.DataPlata.ToString("dd.MM.yyyy")</td>
+                <td>@plata.Suma.ToString("0.00")</td>
+                <td>@plata.Metoda</td>
+                <td class="actiuni">
+                    <a class="btn btn-danger btn-sm" asp-page="Delete" asp-route-id="@plata.Id"><i class="bi bi-trash"></i> Sterge</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,76 @@
+@page
+@model ImobERP.Pages.Proprietati.EditModel
+@{
+    ViewData["Title"] = "Editeaza proprietate";
+}
+
+<h1>Editeaza proprietate</h1>
+
+<form method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <input type="hidden" asp-for="Proprietate.Id" />
+
+    <div class="mb-3">
+        <label asp-for="Proprietate.Cod" class="form-label">Cod</label>
+        <input asp-for="Proprietate.Cod" class="form-control" />
+        <span asp-validation-for="Proprietate.Cod" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Proprietate.Denumire" class="form-label">Denumire</label>
+        <input asp-for="Proprietate.Denumire" class="form-control" />
+        <span asp-validation-for="Proprietate.Denumire" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Proprietate.Tip" class="form-label">Tip</label>
+        <select asp-for="Proprietate.Tip" class="form-select">
+            <option value="Comercial">Comercial</option>
+            <option value="Rezidential">Rezidential</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Proprietate.Adresa" class="form-label">Adresa</label>
+        <input asp-for="Proprietate.Adresa" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Proprietate.Suprafata" class="form-label">Suprafata (mp)</label>
+        <input asp-for="Proprietate.Suprafata" class="form-control" />
+        <span asp-validation-for="Proprietate.Suprafata" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Proprietate.NumarCamere" class="form-label">Numar camere</label>
+        <input asp-for="Proprietate.NumarCamere" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Proprietate.PretPeMp" class="form-label">Pret pe mp</label>
+        <input asp-for="Proprietate.PretPeMp" class="form-control" />
+        <span asp-validation-for="Proprietate.PretPeMp" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Chirie lunara (calculata)</label>
+        <input type="text" id="chiriePreview" class="form-control" readonly />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Proprietate.Status" class="form-label">Status</label>
+        <select asp-for="Proprietate.Status" class="form-select">
+            <option value="Disponibila">Disponibila</option>
+            <option value="Inchiriata">Inchiriata</option>
+            <option value="In mentenanta">In mentenanta</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Salveaza</button>
+    <a class="btn btn-secondary" asp-page="Index"><i class="bi bi-arrow-left"></i> Inapoi</a>
+</form>
+
+<script>
+    function calculeazaChirie() {
+        var suprafata = parseFloat(document.getElementById('Proprietate_Suprafata').value) || 0;
+        var pret = parseFloat(document.getElementById('Proprietate_PretPeMp').value) || 0;
+        document.getElementById('chiriePreview').value = (suprafata * pret).toFixed(2);
+    }
+
+    document.getElementById('Proprietate_Suprafata').addEventListener('input', calculeazaChirie);
+    document.getElementById('Proprietate_PretPeMp').addEventListener('input', calculeazaChirie);
+    calculeazaChirie();
+</script>

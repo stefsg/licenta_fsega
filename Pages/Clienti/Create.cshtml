@@ -1,0 +1,36 @@
+@page
+@model ImobERP.Pages.Clienti.CreateModel
+@{
+    ViewData["Title"] = "Adauga client";
+}
+
+<h1>Adauga client</h1>
+
+<form method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Client.Nume" class="form-label">Nume</label>
+        <input asp-for="Client.Nume" class="form-control" />
+        <span asp-validation-for="Client.Nume" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Client.Email" class="form-label">Email</label>
+        <input asp-for="Client.Email" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Client.Telefon" class="form-label">Telefon</label>
+        <input asp-for="Client.Telefon" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Client.CodFiscal" class="form-label">Cod fiscal / CNP</label>
+        <input asp-for="Client.CodFiscal" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Client.Adresa" class="form-label">Adresa</label>
+        <input asp-for="Client.Adresa" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Salveaza</button>
+    <a class="btn btn-secondary" asp-page="Index"><i class="bi bi-arrow-left"></i> Inapoi</a>
+</form>

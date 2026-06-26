@@ -1,0 +1,30 @@
+@page
+@model ImobERP.Pages.Proprietati.DeleteModel
+@{
+    ViewData["Title"] = "Sterge proprietate";
+}
+
+<h1>Sterge proprietate</h1>
+
+<p>Esti sigur ca vrei sa stergi aceasta proprietate?</p>
+
+<table class="table table-bordered w-50">
+    <tr>
+        <th>Cod</th>
+        <td>@Model.Proprietate.Cod</td>
+    </tr>
+    <tr>
+        <th>Denumire</th>
+        <td>@Model.Proprietate.Denumire</td>
+    </tr>
+    <tr>
+        <th>Status</th>
+        <td>@Model.Proprietate.Status</td>
+    </tr>
+</table>
+
+<form method="post">
+    <input type="hidden" asp-for="Proprietate.Id" />
+    <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Sterge</button>
+    <a class="btn btn-secondary" asp-page="Index"><i class="bi bi-arrow-left"></i> Inapoi</a>
+</form>

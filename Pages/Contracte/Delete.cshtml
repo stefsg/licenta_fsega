@@ -1,0 +1,38 @@
+@page
+@model ImobERP.Pages.Contracte.DeleteModel
+@{
+    ViewData["Title"] = "Sterge contract";
+}
+
+<h1>Sterge contract</h1>
+
+<p>Esti sigur ca vrei sa stergi acest contract?</p>
+
+<table class="table table-bordered w-50">
+    <tr>
+        <th>Numar contract</th>
+        <td>@Model.Contract.NumarContract</td>
+    </tr>
+    <tr>
+        <th>Data inceput</th>
+        <td>@Model.Contract.DataInceput.ToString("dd.MM.yyyy")</td>
+    </tr>
+    <tr>
+        <th>Data sfarsit</th>
+        <td>@Model.Contract.DataSfarsit.ToString("dd.MM.yyyy")</td>
+    </tr>
+    <tr>
+        <th>Chirie lunara</th>
+        <td>@Model.Contract.ChirieLunara.ToString("0.00") lei</td>
+    </tr>
+    <tr>
+        <th>Status</th>
+        <td>@Model.Contract.Status</td>
+    </tr>
+</table>
+
+<form method="post">
+    <input type="hidden" asp-for="Contract.Id" />
+    <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Sterge</button>
+    <a class="btn btn-secondary" asp-page="Index"><i class="bi bi-arrow-left"></i> Inapoi</a>
+</form>

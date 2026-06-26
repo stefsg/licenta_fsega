@@ -1,0 +1,30 @@
+@page
+@model ImobERP.Pages.Facturi.DeleteModel
+@{
+    ViewData["Title"] = "Sterge factura";
+}
+
+<h1>Sterge factura</h1>
+
+<p>Esti sigur ca vrei sa stergi aceasta factura? Se vor sterge si platile asociate.</p>
+
+<table class="table table-bordered w-50">
+    <tr>
+        <th>Numar factura</th>
+        <td>@Model.Factura.NumarFactura</td>
+    </tr>
+    <tr>
+        <th>Perioada</th>
+        <td>@Model.Factura.Perioada</td>
+    </tr>
+    <tr>
+        <th>Total cu TVA</th>
+        <td>@Model.Factura.TotalCuTva.ToString("0.00") lei</td>
+    </tr>
+</table>
+
+<form method="post">
+    <input type="hidden" asp-for="Factura.Id" />
+    <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Sterge</button>
+    <a class="btn btn-secondary" asp-page="Index"><i class="bi bi-arrow-left"></i> Inapoi</a>
+</form>

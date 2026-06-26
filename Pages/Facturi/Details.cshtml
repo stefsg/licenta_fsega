@@ -1,0 +1,104 @@
+@page
+@model ImobERP.Pages.Facturi.DetailsModel
+@{
+    ViewData["Title"] = "Detalii factura";
+}
+
+<h1>Detalii factura</h1>
+
+<table class="table table-bordered w-50">
+    <tr>
+        <th>Numar factura</th>
+        <td>@Model.Factura.NumarFactura</td>
+    </tr>
+    <tr>
+        <th>Contract</th>
+        <td>@Model.Factura.Contract.NumarContract</td>
+    </tr>
+    <tr>
+        <th>Perioada</th>
+        <td>@Model.Factura.Perioada</td>
+    </tr>
+    <tr>
+        <th>Data scadenta</th>
+        <td>@Model.Factura.DataScadenta.ToString("dd.MM.yyyy")</td>
+    </tr>
+    <tr>
+        <th>Baza impozabila</th>
+        <td>@Model.Factura.BazaImpozabila.ToString("0.00") lei</td>
+    </tr>
+    <tr>
+        <th>TVA</th>
+        <td>@Model.Factura.CotaTva.ToString("0")% &middot; @Model.Factura.ValoareTva.ToString("0.00") lei</td>
+    </tr>
+    <tr>
+        <th>Total cu TVA</th>
+        <td>@Model.Factura.TotalCuTva.ToString("0.00") lei</td>
+    </tr>
+    <tr>
+        <th>Total achitat</th>
+        <td>@Model.Factura.SumaAchitata.ToString("0.00") lei</td>
+    </tr>
+    <tr>
+        <th>Sold de plata</th>
+        <td>@Model.Factura.Sold.ToString("0.00") lei</td>
+    </tr>
+    <tr>
+        <th>Stare</th>
+        <td>@Model.Factura.Stare</td>
+    </tr>
+</table>
+
+<h3 class="mt-4">Plati</h3>
+
+<p>
+    <a class="btn btn-success" asp-page="/Plati/Create" asp-route-facturaId="@Model.Factura.Id"><i class="bi bi-plus-lg"></i> Adauga plata</a>
+</p>
+
+<table class="table table-striped w-75">
+    <thead>
+        <tr>
+            <th>Data</th>
+            <th>Suma</th>
+            <th>Metoda</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var plata in Model.Factura.Plati)
+        {
+            <tr>
+                <td>@plata.DataPlata.ToString("dd.MM.yyyy")</td>
+                <td>@plata.Suma.ToString("0.00")</td>
+                <td>@plata.Metoda</td>
+                <td class="actiuni">
+                    <a class="btn btn-danger btn-sm" asp-page="/Plati/Delete" asp-route-id="@plata.Id"><i class="bi bi-trash"></i> Sterge</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a class="btn btn-secondary" asp-page="Index"><i class="bi bi-arrow-left"></i> Inapoi</a>
+
+<h3 class="mt-4">Factura PDF</h3>
+
+<form method="post" asp-page-handler="Genereaza" asp-route-id="@Model.Factura.Id">
+    @if (Model.PdfExista)
+    {
+        <button type="submit" class="btn btn-success" onclick="return confirm('Exista deja un PDF pentru aceasta factura. Vrei sa il regenerezi?');"><i class="bi bi-file-earmark-pdf"></i> Genereaza PDF</button>
+    }
+    else
+    {
+        <button type="submit" class="btn btn-success"><i class="bi bi-file-earmark-pdf"></i> Genereaza PDF</button>
+    }
+</form>
+
+@if (Model.PdfExista)
+{
+    <p class="mt-3">
+        <a class="btn btn-primary" href="/facturi/@Model.PdfNume?v=@Model.PdfVersiune" target="_blank"><i class="bi bi-eye"></i> Vezi PDF</a>
+        <a class="btn btn-outline-primary" href="/facturi/@Model.PdfNume?v=@Model.PdfVersiune" download><i class="bi bi-download"></i> Descarca PDF</a>
+    </p>
+    <iframe src="/facturi/@Model.PdfNume?v=@Model.PdfVersiune" width="100%" height="500" style="border: 1px solid #ccc;"></iframe>
+}

@@ -1,0 +1,30 @@
+@page
+@model ImobERP.Pages.Plati.DeleteModel
+@{
+    ViewData["Title"] = "Sterge plata";
+}
+
+<h1>Sterge plata</h1>
+
+<p>Esti sigur ca vrei sa stergi aceasta plata?</p>
+
+<table class="table table-bordered w-50">
+    <tr>
+        <th>Data plata</th>
+        <td>@Model.Plata.DataPlata.ToString("dd.MM.yyyy")</td>
+    </tr>
+    <tr>
+        <th>Suma</th>
+        <td>@Model.Plata.Suma.ToString("0.00") lei</td>
+    </tr>
+    <tr>
+        <th>Metoda</th>
+        <td>@Model.Plata.Metoda</td>
+    </tr>
+</table>
+
+<form method="post">
+    <input type="hidden" asp-for="Plata.Id" />
+    <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Sterge</button>
+    <a class="btn btn-secondary" asp-page="/Facturi/Index"><i class="bi bi-arrow-left"></i> Inapoi</a>
+</form>

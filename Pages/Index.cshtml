@@ -1,0 +1,276 @@
+@page
+@model ImobERP.Pages.IndexModel
+@{
+    ViewData["Title"] = "Acasa";
+    bool nimicDeAtentie = Model.NumarFacturiRestante == 0 && Model.ProprietatiLibere == 0 && Model.ContracteExpira.Count == 0;
+}
+
+<div class="dash">
+
+    <div class="dash-header">
+        <div>
+            <h1>Panou principal</h1>
+            <div class="dash-subtitle">Administrare proprietati, contracte si situatie financiara</div>
+        </div>
+        <div class="dash-date"><i class="bi bi-calendar3"></i> @DateTime.Now.ToString("dd.MM.yyyy")</div>
+    </div>
+
+    <div class="dash-panel">
+        <div class="dash-panel-title">Rezumat portofoliu</div>
+        <div class="dash-portfolio">
+            <div class="dash-mini">
+                <div class="dash-mini-value">@Model.NumarClienti</div>
+                <div class="dash-mini-label">Clienti</div>
+            </div>
+            <div class="dash-mini">
+                <div class="dash-mini-value">@Model.NumarProprietati</div>
+                <div class="dash-mini-label">Proprietati</div>
+            </div>
+            <div class="dash-mini">
+                <div class="dash-mini-value">@Model.ProprietatiLibere</div>
+                <div class="dash-mini-label">Disponibile</div>
+            </div>
+            <div class="dash-mini">
+                <div class="dash-mini-value">@Model.ProprietatiInchiriate</div>
+                <div class="dash-mini-label">Inchiriate</div>
+            </div>
+            <div class="dash-mini">
+                <div class="dash-mini-value">@Model.RataOcupare%</div>
+                <div class="dash-mini-label">Rata ocupare</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dash-main-grid">
+        <div class="dash-panel">
+                        <div class="dash-panel-title">Proprietati dupa status</div>
+                        <div class="dash-chart"><canvas id="graficProprietati"></canvas></div>
+                        <div class="dash-chart-note">Distributia proprietatilor: libere, inchiriate si in mentenanta.</div>
+                    </div>
+
+        <div class="dash-panel dash-finance">
+                        <div class="dash-finance-metrics">
+                            <div class="dash-metric">
+                                <div class="dash-metric-label">Total facturat</div>
+                                <div class="dash-metric-value">@Model.TotalFacturat.ToString("0.00") lei</div>
+                            </div>
+                            <div class="dash-metric">
+                                <div class="dash-metric-label">Total incasat</div>
+                                <div class="dash-metric-value">@Model.TotalIncasat.ToString("0.00") lei</div>
+                            </div>
+                            <div class="dash-metric">
+                                <div class="dash-metric-label">Sold de incasat</div>
+                                <div class="dash-metric-value">@Model.Sold.ToString("0.00") lei</div>
+                            </div>
+                            <div class="dash-metric">
+                                <div class="dash-metric-label">Restante</div>
+                                <div class="dash-metric-value @(Model.Restante > 0 ? "negativ" : "")">@Model.Restante.ToString("0.00") lei</div>
+                            </div>
+                        </div>
+                        <div class="dash-finance-health">
+                            <div class="dash-panel-title">Sanatate financiara</div>
+                            <span class="dash-status @(Model.StareFinanciara == "Stabil" ? "stabil" : "atentie")">
+                                <i class="bi @(Model.StareFinanciara == "Stabil" ? "bi-check-circle" : "bi-exclamation-triangle")"></i>
+                                @Model.StareFinanciara
+                            </span>
+                            <div class="dash-health-label">Incasat din total facturat</div>
+                            <div class="dash-progress"><div class="dash-progress-bar" style="width: @(Model.ProcentIncasat)%"></div></div>
+                            <div class="dash-health-pct">@Model.ProcentIncasat%</div>
+                        </div>
+                    </div>
+    </div>
+
+    <div class="dash-panel">
+            <div class="dash-panel-title">Actiuni rapide</div>
+            <div class="dash-actions">
+                <a class="dash-action" asp-page="/Clienti/Create"><i class="bi bi-person-plus"></i><span>Adauga client</span></a>
+                <a class="dash-action" asp-page="/Proprietati/Create"><i class="bi bi-building-add"></i><span>Adauga proprietate</span></a>
+                <a class="dash-action" asp-page="/Contracte/Create"><i class="bi bi-file-earmark-plus"></i><span>Creeaza contract</span></a>
+                <a class="dash-action" asp-page="/Facturi/Create"><i class="bi bi-receipt"></i><span>Creeaza factura</span></a>
+                <a class="dash-action" asp-page="/Plati/Create"><i class="bi bi-cash"></i><span>Inregistreaza plata</span></a>
+            </div>
+        </div>
+
+    <div class="dash-main-grid">
+        <div class="dash-panel">
+                        <div class="dash-panel-title">Situatie financiara</div>
+                        <div class="dash-chart"><canvas id="graficFinanciar"></canvas></div>
+                        <div class="dash-chart-note">Cat ai facturat, cat ai incasat si cat a ramas restant (lei).</div>
+                    </div>
+
+        <div class="dash-panel">
+                        <div class="dash-panel-title">Atentie necesara</div>
+                        @if (nimicDeAtentie)
+                        {
+                            <div class="dash-empty"><i class="bi bi-check-circle"></i> Nu exista alerte active.</div>
+                        }
+                        else
+                        {
+                            @if (Model.NumarFacturiRestante > 0)
+                            {
+                                <a class="dash-alert" asp-page="/Facturi/Index">
+                                    <span class="dash-alert-icon atentie"><i class="bi bi-exclamation-triangle"></i></span>
+                                    <span class="dash-alert-text"><strong>@Model.NumarFacturiRestante</strong> facturi restante &middot; @Model.Restante.ToString("0.00") lei de recuperat</span>
+                                    <i class="bi bi-chevron-right"></i>
+                                </a>
+                            }
+                            @if (Model.ContracteExpira.Count > 0)
+                            {
+                                <a class="dash-alert" asp-page="/Contracte/Index">
+                                    <span class="dash-alert-icon atentie"><i class="bi bi-file-earmark-text"></i></span>
+                                    <span class="dash-alert-text"><strong>@Model.ContracteExpira.Count</strong> contracte active expira in urmatoarele 30 de zile</span>
+                                    <i class="bi bi-chevron-right"></i>
+                                </a>
+                            }
+                            @if (Model.ProprietatiLibere > 0)
+                            {
+                                <a class="dash-alert" asp-page="/Proprietati/Index">
+                                    <span class="dash-alert-icon info"><i class="bi bi-building"></i></span>
+                                    <span class="dash-alert-text"><strong>@Model.ProprietatiLibere</strong> proprietati neocupate, disponibile pentru inchiriere</span>
+                                    <i class="bi bi-chevron-right"></i>
+                                </a>
+                            }
+                            @if (Model.NumarFacturiRestante > 0)
+                            {
+                                <a class="dash-alert" asp-page="/Plati/Index">
+                                    <span class="dash-alert-icon danger"><i class="bi bi-clock-history"></i></span>
+                                    <span class="dash-alert-text"><strong>@Model.NumarFacturiRestante</strong> plati intarziate &middot; facturi scadente si neachitate</span>
+                                    <i class="bi bi-chevron-right"></i>
+                                </a>
+                                <div class="dash-late-list">
+                                    @{ int afisate = 0; }
+                                    @foreach (var f in Model.FacturiRestante)
+                                    {
+                                        if (afisate < 4)
+                                        {
+                                            <div class="dash-late-item">
+                                                <span>Factura @f.NumarFactura &middot; @f.Contract.Client.Nume</span>
+                                                <span>@f.Sold.ToString("0.00") lei &middot; @((DateTime.Today - f.DataScadenta).Days) zile</span>
+                                            </div>
+                                            afisate++;
+                                        }
+                                    }
+                                    @if (Model.FacturiRestante.Count > 4)
+                                    {
+                                        <div class="dash-late-more">si inca @(Model.FacturiRestante.Count - 4) facturi...</div>
+                                    }
+                                </div>
+                            }
+                        }
+                    </div>
+    </div>
+
+    <div class="dash-panel">
+                    <div class="dash-panel-title">Ultimele activitati</div>
+                    @if (Model.UltimeleActivitati.Count == 0)
+                    {
+                        <div class="dash-empty"><i class="bi bi-info-circle"></i> Nu exista activitati inregistrate.</div>
+                    }
+                    else
+                    {
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Utilizator</th>
+                                    <th>Actiune</th>
+                                    <th>Entitate</th>
+                                    <th>ID</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var activitate in Model.UltimeleActivitati)
+                                {
+                                    <tr>
+                                        <td>@activitate.DataActiune.ToString("dd.MM.yyyy HH:mm")</td>
+                                        <td>@activitate.Utilizator</td>
+                                        <td>@activitate.Actiune</td>
+                                        <td>@activitate.Entitate</td>
+                                        <td>@activitate.EntitateId</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                        <a class="btn btn-secondary btn-sm" asp-page="/Audit/Index"><i class="bi bi-clock-history"></i> Vezi tot istoricul</a>
+                    }
+                </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    var valoriPlugin = {
+        id: 'valoriPlugin',
+        afterDatasetsDraw: function (chart) {
+            var ctx = chart.ctx;
+            chart.data.datasets.forEach(function (dataset, i) {
+                var meta = chart.getDatasetMeta(i);
+                if (meta.hidden) { return; }
+                meta.data.forEach(function (element, index) {
+                    var valoare = dataset.data[index];
+                    var esteArc = element.outerRadius !== undefined;
+
+                    ctx.save();
+                    ctx.textAlign = 'center';
+                    ctx.font = 'bold 12px sans-serif';
+                    ctx.fillStyle = '#1e293b';
+
+                    if (esteArc) {
+                        if (valoare === 0) { ctx.restore(); return; }
+                        var pozitie = element.getCenterPoint();
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(valoare, pozitie.x, pozitie.y);
+                    } else {
+                        ctx.textBaseline = 'bottom';
+                        ctx.fillText(valoare, element.x, element.y - 4);
+                    }
+                    ctx.restore();
+                });
+            });
+        }
+    };
+
+    var ctxFinanciar = document.getElementById('graficFinanciar');
+    new Chart(ctxFinanciar, {
+        type: 'bar',
+        data: {
+            labels: ['Facturat', 'Incasat', 'Restante'],
+            datasets: [{
+                label: 'Lei',
+                data: [@((int)Model.TotalFacturat), @((int)Model.TotalIncasat), @((int)Model.Restante)],
+                backgroundColor: ['#9ec5fe', '#a3d9a5', '#f1aeb5']
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            layout: { padding: { top: 22 } },
+            plugins: {
+                legend: { display: false },
+                tooltip: { enabled: false }
+            }
+        },
+        plugins: [valoriPlugin]
+    });
+
+    var ctxProprietati = document.getElementById('graficProprietati');
+    new Chart(ctxProprietati, {
+        type: 'doughnut',
+        data: {
+            labels: ['Disponibile', 'Inchiriate', 'In mentenanta'],
+            datasets: [{
+                data: [@Model.ProprietatiLibere, @Model.ProprietatiInchiriate, @Model.ProprietatiMentenanta],
+                backgroundColor: ['#a3d9a5', '#9ec5fe', '#ffe08a']
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'bottom' },
+                tooltip: { enabled: false }
+            }
+        },
+        plugins: [valoriPlugin]
+    });
+</script>

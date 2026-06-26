@@ -1,0 +1,45 @@
+@page
+@model ImobERP.Pages.Proprietati.IndexModel
+@{
+    ViewData["Title"] = "Proprietati";
+}
+
+<h1>Proprietati</h1>
+
+<p>
+    <a class="btn btn-primary" asp-page="Create"><i class="bi bi-plus-lg"></i> Adauga proprietate</a>
+    <a class="btn btn-success" asp-page="Index" asp-page-handler="Export"><i class="bi bi-file-earmark-excel"></i> Export Excel</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Cod</th>
+            <th>Denumire</th>
+            <th>Tip</th>
+            <th>Suprafata</th>
+            <th>Pret/mp</th>
+            <th>Chirie lunara</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var proprietate in Model.Proprietati)
+        {
+            <tr>
+                <td>@proprietate.Cod</td>
+                <td>@proprietate.Denumire</td>
+                <td>@proprietate.Tip</td>
+                <td>@proprietate.Suprafata mp</td>
+                <td>@proprietate.PretPeMp.ToString("0.00") lei</td>
+                <td>@proprietate.ChirieLunara.ToString("0.00") lei</td>
+                <td>@proprietate.Status</td>
+                <td class="actiuni">
+                    <a class="btn btn-warning btn-sm" asp-page="Edit" asp-route-id="@proprietate.Id"><i class="bi bi-pencil"></i> Editeaza</a>
+                    <a class="btn btn-danger btn-sm" asp-page="Delete" asp-route-id="@proprietate.Id"><i class="bi bi-trash"></i> Sterge</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,63 @@
+@page
+@model ImobERP.Pages.Contracte.DetailsModel
+@{
+    ViewData["Title"] = "Detalii contract";
+}
+
+<h1>Detalii contract</h1>
+
+<table class="table table-bordered w-50">
+    <tr>
+        <th>Numar contract</th>
+        <td>@Model.Contract.NumarContract</td>
+    </tr>
+    <tr>
+        <th>Client</th>
+        <td>@Model.Contract.Client.Nume</td>
+    </tr>
+    <tr>
+        <th>Proprietate</th>
+        <td>@Model.Contract.Proprietate.Cod</td>
+    </tr>
+    <tr>
+        <th>Data inceput</th>
+        <td>@Model.Contract.DataInceput.ToString("dd.MM.yyyy")</td>
+    </tr>
+    <tr>
+        <th>Data sfarsit</th>
+        <td>@Model.Contract.DataSfarsit.ToString("dd.MM.yyyy")</td>
+    </tr>
+    <tr>
+        <th>Chirie lunara</th>
+        <td>@Model.Contract.ChirieLunara.ToString("0.00") lei</td>
+    </tr>
+    <tr>
+        <th>Status</th>
+        <td>@Model.Contract.Status</td>
+    </tr>
+</table>
+
+<a class="btn btn-secondary" asp-page="Index"><i class="bi bi-arrow-left"></i> Inapoi</a>
+
+<h3 class="mt-4">Document PDF</h3>
+
+@if (string.IsNullOrEmpty(Model.Contract.FisierPdf))
+{
+    <p>Nu exista un PDF atasat acestui contract.</p>
+}
+else
+{
+    <p>
+        <a class="btn btn-primary" href="/contracte/@Model.Contract.FisierPdf" target="_blank"><i class="bi bi-eye"></i> Vezi Contract</a>
+        <a class="btn btn-outline-primary" href="/contracte/@Model.Contract.FisierPdf" download><i class="bi bi-download"></i> Descarca Contract</a>
+    </p>
+    <iframe src="/contracte/@Model.Contract.FisierPdf" width="100%" height="500" style="border: 1px solid #ccc;"></iframe>
+}
+
+<form method="post" enctype="multipart/form-data" class="mt-3">
+    <div class="mb-3">
+        <label class="form-label">Ataseaza un fisier PDF</label>
+        <input type="file" asp-for="FisierUpload" class="form-control" accept=".pdf" />
+    </div>
+    <button type="submit" class="btn btn-success"><i class="bi bi-upload"></i> Incarca PDF</button>
+</form>

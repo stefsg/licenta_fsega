@@ -1,0 +1,115 @@
+@page
+@model ImobERP.Pages.Facturi.IndexModel
+@{
+    ViewData["Title"] = "Facturi";
+}
+
+<h1>Facturi</h1>
+
+<p>
+    <a class="btn btn-primary" asp-page="Create"><i class="bi bi-plus-lg"></i> Emite factura</a>
+    <a class="btn btn-success" asp-page="Index" asp-page-handler="Export"><i class="bi bi-file-earmark-excel"></i> Export Excel</a>
+</p>
+
+<form method="get" class="mb-3">
+    <div class="input-group w-25">
+        <select name="stare" class="form-select">
+            <option value="">Toate</option>
+            <option value="Achitata">Achitata</option>
+            <option value="Neachitata">Neachitata</option>
+            <option value="Restanta">Restanta</option>
+        </select>
+        <button type="submit" class="btn btn-outline-secondary"><i class="bi bi-funnel"></i> Filtreaza</button>
+    </div>
+</form>
+
+<table class="table table-striped" id="tabelFacturi">
+    <thead>
+        <tr>
+            <th>Numar</th>
+            <th>Contract</th>
+            <th>Perioada</th>
+            <th>Scadenta</th>
+            <th>Baza</th>
+            <th>TVA</th>
+            <th>Total</th>
+            <th>Achitat</th>
+            <th>Sold</th>
+            <th>Stare</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var factura in Model.Facturi)
+        {
+            <tr data-numar="@factura.NumarFactura"
+                data-client="@factura.Contract.Client.Nume"
+                data-baza="@factura.BazaImpozabila.ToString("0.00")"
+                data-cota="@factura.CotaTva.ToString("0")"
+                data-valtva="@factura.ValoareTva.ToString("0.00")"
+                data-total="@factura.TotalCuTva.ToString("0.00")"
+                data-scadenta="@factura.DataScadenta.ToString("dd.MM.yyyy")"
+                data-platit="@factura.SumaAchitata.ToString("0.00")"
+                data-sold="@factura.Sold.ToString("0.00")">
+                <td>@factura.NumarFactura</td>
+                <td>@factura.Contract.NumarContract</td>
+                <td>@factura.Perioada</td>
+                <td>@factura.DataScadenta.ToString("dd.MM.yyyy")</td>
+                <td>@factura.BazaImpozabila.ToString("0.00")</td>
+                <td>@factura.CotaTva.ToString("0")% &middot; @factura.ValoareTva.ToString("0.00")</td>
+                <td>@factura.TotalCuTva.ToString("0.00")</td>
+                <td>@factura.SumaAchitata.ToString("0.00")</td>
+                <td>@factura.Sold.ToString("0.00")</td>
+                <td>@factura.Stare</td>
+                <td class="actiuni">
+                    <a class="btn btn-secondary btn-sm" asp-page="Details" asp-route-id="@factura.Id"><i class="bi bi-eye"></i> Detalii</a>
+                    <a class="btn btn-warning btn-sm" asp-page="Edit" asp-route-id="@factura.Id"><i class="bi bi-pencil"></i> Editeaza</a>
+                    <a class="btn btn-danger btn-sm" asp-page="Delete" asp-route-id="@factura.Id"><i class="bi bi-trash"></i> Sterge</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div id="previewFactura" class="preview-panel" style="display: none;">
+    <h5>Detalii factura</h5>
+    <table class="table table-bordered w-50">
+        <tr><th>Numar factura</th><td id="pvNumar"></td></tr>
+        <tr><th>Client</th><td id="pvClient"></td></tr>
+        <tr><th>Baza impozabila</th><td id="pvBaza"></td></tr>
+        <tr><th>TVA</th><td id="pvTva"></td></tr>
+        <tr><th>Total cu TVA</th><td id="pvTotal"></td></tr>
+        <tr><th>Scadenta</th><td id="pvScadenta"></td></tr>
+        <tr><th>Total platit</th><td id="pvPlatit"></td></tr>
+        <tr><th>Sold ramas</th><td id="pvSold"></td></tr>
+    </table>
+</div>
+
+<script>
+    var randuri = document.querySelectorAll('#tabelFacturi tbody tr');
+    var preview = document.getElementById('previewFactura');
+
+    for (var i = 0; i < randuri.length; i++) {
+        randuri[i].addEventListener('click', function (e) {
+            if (e.target.closest('a')) {
+                return;
+            }
+
+            for (var j = 0; j < randuri.length; j++) {
+                randuri[j].classList.remove('rand-selectat');
+            }
+            this.classList.add('rand-selectat');
+
+            document.getElementById('pvNumar').textContent = this.getAttribute('data-numar');
+            document.getElementById('pvClient').textContent = this.getAttribute('data-client');
+            document.getElementById('pvBaza').textContent = this.getAttribute('data-baza') + ' lei';
+            document.getElementById('pvTva').textContent = this.getAttribute('data-cota') + '% \u00B7 ' + this.getAttribute('data-valtva') + ' lei';
+            document.getElementById('pvTotal').textContent = this.getAttribute('data-total') + ' lei';
+            document.getElementById('pvScadenta').textContent = this.getAttribute('data-scadenta');
+            document.getElementById('pvPlatit').textContent = this.getAttribute('data-platit') + ' lei';
+            document.getElementById('pvSold').textContent = this.getAttribute('data-sold') + ' lei';
+
+            preview.style.display = 'block';
+        });
+    }
+</script>

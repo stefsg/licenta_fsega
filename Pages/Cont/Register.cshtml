@@ -1,0 +1,30 @@
+@page
+@model ImobERP.Pages.Cont.RegisterModel
+@{
+    ViewData["Title"] = "Cont nou";
+}
+
+<h1>Cont nou</h1>
+
+<form method="post" class="w-50">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Input.Email" class="form-label"></label>
+        <input asp-for="Input.Email" class="form-control" />
+        <span asp-validation-for="Input.Email" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Input.Parola" class="form-label"></label>
+        <input asp-for="Input.Parola" class="form-control" />
+        <span asp-validation-for="Input.Parola" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Input.ConfirmareParola" class="form-label"></label>
+        <input asp-for="Input.ConfirmareParola" class="form-control" />
+        <span asp-validation-for="Input.ConfirmareParola" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary"><i class="bi bi-person-plus"></i> Creeaza cont</button>
+    <a class="btn btn-secondary" asp-page="Login"><i class="bi bi-arrow-left"></i> Inapoi la autentificare</a>
+</form>

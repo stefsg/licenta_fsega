@@ -1,0 +1,38 @@
+@page
+@model ImobERP.Pages.Audit.IndexModel
+@{
+    ViewData["Title"] = "Istoric activitati";
+}
+
+<h1>Istoric activitati</h1>
+
+@if (Model.Activitati.Count == 0)
+{
+    <p>Nu exista activitati inregistrate.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Data</th>
+                <th>Utilizator</th>
+                <th>Actiune</th>
+                <th>Entitate</th>
+                <th>ID</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var activitate in Model.Activitati)
+            {
+                <tr>
+                    <td>@activitate.DataActiune.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>@activitate.Utilizator</td>
+                    <td>@activitate.Actiune</td>
+                    <td>@activitate.Entitate</td>
+                    <td>@activitate.EntitateId</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,29 @@
+@page
+@model ImobERP.Pages.Cont.LoginModel
+@{
+    ViewData["Title"] = "Autentificare";
+}
+
+<h1>Autentificare</h1>
+
+<form method="post" class="w-50">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <input type="hidden" asp-for="ReturnUrl" />
+
+    <div class="mb-3">
+        <label asp-for="Input.Email" class="form-label"></label>
+        <input asp-for="Input.Email" class="form-control" />
+        <span asp-validation-for="Input.Email" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Input.Parola" class="form-label"></label>
+        <input asp-for="Input.Parola" class="form-control" />
+        <span asp-validation-for="Input.Parola" class="text-danger"></span>
+    </div>
+    <div class="mb-3 form-check">
+        <input asp-for="Input.TineMinte" class="form-check-input" />
+        <label asp-for="Input.TineMinte" class="form-check-label"></label>
+    </div>
+
+    <button type="submit" class="btn btn-primary"><i class="bi bi-box-arrow-in-right"></i> Intra in cont</button>
+</form>

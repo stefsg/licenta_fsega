@@ -1,0 +1,40 @@
+@page
+@model ImobERP.Pages.Plati.CreateModel
+@{
+    ViewData["Title"] = "Adauga plata";
+}
+
+<h1>Adauga plata</h1>
+
+<form method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label class="form-label">Factura</label>
+        <select asp-for="Plata.FacturaId" class="form-select">
+            @foreach (var factura in Model.Facturi)
+            {
+                <option value="@factura.Id">@factura.NumarFactura</option>
+            }
+        </select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Plata.DataPlata" class="form-label">Data plata</label>
+        <input asp-for="Plata.DataPlata" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Plata.Suma" class="form-label">Suma</label>
+        <input asp-for="Plata.Suma" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Plata.Metoda" class="form-label">Metoda</label>
+        <select asp-for="Plata.Metoda" class="form-select">
+            <option value="Numerar">Numerar</option>
+            <option value="Transfer">Transfer</option>
+            <option value="Card">Card</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Salveaza</button>
+    <a class="btn btn-secondary" asp-page="/Facturi/Index"><i class="bi bi-arrow-left"></i> Inapoi</a>
+</form>

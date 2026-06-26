@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ImobERP</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="icon" href="~/img/logo-icon.svg" type="image/svg+xml" />
+</head>
+@{
+    string pagina = ViewContext.RouteData.Values["page"]?.ToString() ?? "";
+    string tema = "tema-implicit";
+    if (pagina.StartsWith("/Clienti")) { tema = "tema-clienti"; }
+    else if (pagina.StartsWith("/Proprietati")) { tema = "tema-proprietati"; }
+    else if (pagina.StartsWith("/Contracte")) { tema = "tema-contracte"; }
+    else if (pagina.StartsWith("/Facturi")) { tema = "tema-facturi"; }
+    else if (pagina.StartsWith("/Plati")) { tema = "tema-plati"; }
+    else if (pagina.StartsWith("/Rapoarte")) { tema = "tema-rapoarte"; }
+}
+<body class="@tema">
+    <div class="app">
+        <aside class="sidebar">
+            <div class="sidebar-brand"><img src="~/img/logo.svg" alt="ImobERP" /></div>
+            <nav class="sidebar-nav">
+                <a asp-page="/Index" class="@(pagina == "/Index" ? "activ" : "")"><i class="bi bi-house"></i> Acasa</a>
+                <a asp-page="/Clienti/Index" class="@(pagina.StartsWith("/Clienti") ? "activ" : "")"><i class="bi bi-people"></i> Clienti</a>
+                <a asp-page="/Proprietati/Index" class="@(pagina.StartsWith("/Proprietati") ? "activ" : "")"><i class="bi bi-building"></i> Proprietati</a>
+                <a asp-page="/Contracte/Index" class="@(pagina.StartsWith("/Contracte") ? "activ" : "")"><i class="bi bi-file-earmark-text"></i> Contracte</a>
+                <a asp-page="/Facturi/Index" class="@(pagina.StartsWith("/Facturi") ? "activ" : "")"><i class="bi bi-receipt"></i> Facturi</a>
+                <a asp-page="/Plati/Index" class="@(pagina.StartsWith("/Plati") ? "activ" : "")"><i class="bi bi-cash-coin"></i> Plati</a>
+                <a asp-page="/Rapoarte/Index" class="@(pagina.StartsWith("/Rapoarte") ? "activ" : "")"><i class="bi bi-bar-chart"></i> Rapoarte</a>
+                <a asp-page="/Calendar/Index" class="@(pagina.StartsWith("/Calendar") ? "activ" : "")"><i class="bi bi-calendar-event"></i> Calendar</a>
+                <a asp-page="/Audit/Index" class="@(pagina.StartsWith("/Audit") ? "activ" : "")"><i class="bi bi-journal-text"></i> Audit</a>
+            </nav>
+
+            @if (User.Identity != null && User.Identity.IsAuthenticated)
+            {
+                <div class="sidebar-user">
+                    <div class="sidebar-user-email"><i class="bi bi-person-circle"></i> @User.Identity.Name</div>
+                    <form method="post" asp-page="/Cont/Logout">
+                        <button type="submit" class="sidebar-logout"><i class="bi bi-box-arrow-right"></i> Logout</button>
+                    </form>
+                </div>
+            }
+        </aside>
+
+        <main class="content">
+            @if (TempData["Mesaj"] != null)
+            {
+                <div class="toast-notificare" id="toastNotificare">
+                    @TempData["Mesaj"]
+                </div>
+            }
+
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        var toast = document.getElementById('toastNotificare');
+        if (toast) {
+            setTimeout(function () {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

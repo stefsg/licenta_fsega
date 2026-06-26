@@ -1,0 +1,30 @@
+@page
+@model ImobERP.Pages.Contracte.ReinnoireModel
+@{
+    ViewData["Title"] = "Reinnoire contract";
+}
+
+<h1>Reinnoire contract</h1>
+
+<p>Contractul va fi prelungit cu inca un an, iar statusul devine Activ.</p>
+
+<table class="table table-bordered w-50">
+    <tr>
+        <th>Numar contract</th>
+        <td>@Model.Contract.NumarContract</td>
+    </tr>
+    <tr>
+        <th>Data sfarsit actuala</th>
+        <td>@Model.Contract.DataSfarsit.ToString("dd.MM.yyyy")</td>
+    </tr>
+    <tr>
+        <th>Data sfarsit dupa reinnoire</th>
+        <td>@Model.Contract.DataSfarsit.AddYears(1).ToString("dd.MM.yyyy")</td>
+    </tr>
+</table>
+
+<form method="post">
+    <input type="hidden" asp-for="Contract.Id" />
+    <button type="submit" class="btn btn-success"><i class="bi bi-arrow-repeat"></i> Prelungeste cu 1 an</button>
+    <a class="btn btn-secondary" asp-page="Index"><i class="bi bi-arrow-left"></i> Inapoi</a>
+</form>

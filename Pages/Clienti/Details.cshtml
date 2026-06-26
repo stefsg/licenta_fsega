@@ -1,0 +1,99 @@
+@page
+@model ImobERP.Pages.Clienti.DetailsModel
+@{
+    ViewData["Title"] = "Fisa client";
+}
+
+<h1>Fisa client</h1>
+
+<table class="table table-bordered w-50">
+    <tr>
+        <th>Nume</th>
+        <td>@Model.Client.Nume</td>
+    </tr>
+    <tr>
+        <th>Email</th>
+        <td>@Model.Client.Email</td>
+    </tr>
+    <tr>
+        <th>Telefon</th>
+        <td>@Model.Client.Telefon</td>
+    </tr>
+    <tr>
+        <th>Cod fiscal / CNP</th>
+        <td>@Model.Client.CodFiscal</td>
+    </tr>
+    <tr>
+        <th>Adresa</th>
+        <td>@Model.Client.Adresa</td>
+    </tr>
+</table>
+
+<h3 class="mt-4">Contracte</h3>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Numar</th>
+            <th>Proprietate</th>
+            <th>Data inceput</th>
+            <th>Data sfarsit</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var contract in Model.Client.Contracte)
+        {
+            <tr>
+                <td>@contract.NumarContract</td>
+                <td>@contract.Proprietate.Cod</td>
+                <td>@contract.DataInceput.ToString("dd.MM.yyyy")</td>
+                <td>@contract.DataSfarsit.ToString("dd.MM.yyyy")</td>
+                <td>@contract.Status</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h3 class="mt-4">Facturi</h3>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Numar</th>
+            <th>Perioada</th>
+            <th>Total</th>
+            <th>Achitat</th>
+            <th>Sold</th>
+            <th>Stare</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var factura in Model.Facturi)
+        {
+            <tr>
+                <td>@factura.NumarFactura</td>
+                <td>@factura.Perioada</td>
+                <td>@factura.TotalCuTva.ToString("0.00")</td>
+                <td>@factura.SumaAchitata.ToString("0.00")</td>
+                <td>@factura.Sold.ToString("0.00")</td>
+                <td>@factura.Stare</td>
+                <td class="actiuni">
+                    <a class="btn btn-secondary btn-sm" asp-page="/Facturi/Details" asp-route-id="@factura.Id"><i class="bi bi-eye"></i> Detalii</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<table class="table table-bordered w-50">
+    <tr>
+        <th>Sold total de incasat</th>
+        <td>@Model.SoldTotal.ToString("0.00") lei</td>
+    </tr>
+    <tr class="table-danger">
+        <th>Din care restante</th>
+        <td>@Model.RestanteTotal.ToString("0.00") lei</td>
+    </tr>
+</table>
+
+<a class="btn btn-secondary" asp-page="Index"><i class="bi bi-arrow-left"></i> Inapoi</a>

@@ -1,0 +1,70 @@
+@page
+@model ImobERP.Pages.Facturi.EditModel
+@{
+    ViewData["Title"] = "Editeaza factura";
+}
+
+<h1>Editeaza factura</h1>
+
+<form method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <input type="hidden" asp-for="Factura.Id" />
+
+    <div class="mb-3">
+        <label asp-for="Factura.NumarFactura" class="form-label">Numar factura</label>
+        <input asp-for="Factura.NumarFactura" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Contract</label>
+        <select asp-for="Factura.ContractId" class="form-select">
+            @foreach (var contract in Model.Contracte)
+            {
+                <option value="@contract.Id">@contract.NumarContract - @contract.Client.Nume</option>
+            }
+        </select>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Factura.Perioada" class="form-label">Perioada</label>
+        <input asp-for="Factura.Perioada" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Factura.DataEmitere" class="form-label">Data emitere</label>
+        <input asp-for="Factura.DataEmitere" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Factura.DataScadenta" class="form-label">Data scadenta</label>
+        <input asp-for="Factura.DataScadenta" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Factura.BazaImpozabila" class="form-label">Baza impozabila (lei)</label>
+        <input asp-for="Factura.BazaImpozabila" id="baza" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Factura.CotaTva" class="form-label">Cota TVA</label>
+        <select asp-for="Factura.CotaTva" id="cota" class="form-select">
+            <option value="0">0% (fara TVA)</option>
+            <option value="19">19%</option>
+        </select>
+    </div>
+    <div class="mb-3">
+        <div>Valoare TVA: <strong id="vtva">0.00</strong> lei</div>
+        <div>Total cu TVA: <strong id="vtotal">0.00</strong> lei</div>
+    </div>
+
+    <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Salveaza</button>
+    <a class="btn btn-secondary" asp-page="Index"><i class="bi bi-arrow-left"></i> Inapoi</a>
+</form>
+
+<script>
+    function calcTva() {
+        var baza = parseFloat(document.getElementById('baza').value) || 0;
+        var cota = parseFloat(document.getElementById('cota').value) || 0;
+        var tva = baza * cota / 100;
+        document.getElementById('vtva').innerText = tva.toFixed(2);
+        document.getElementById('vtotal').innerText = (baza + tva).toFixed(2);
+    }
+    document.getElementById('baza').addEventListener('input', calcTva);
+    document.getElementById('cota').addEventListener('change', calcTva);
+    calcTva();
+</script>
